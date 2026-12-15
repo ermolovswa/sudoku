@@ -1,0 +1,32 @@
+# Visual Studio
+.vs/
+vs/
+Backup/
+bin/
+obj/
+*.user
+*.suo
+*.cache
+*.log
+UpgradeLog*.htm
+UpgradeLog*.XML
+*.ncb
+*.aps
+*.sdf
+*.opensdf
+*.VC.db
+*.VC.opendb
+ipch/
+
+# Пакеты
+packages/
+*.nupkg
+project.lock.json
+
+# ReSharper
+_ReSharper*/
+*.DotSettings.user
+
+# OS
+Thumbs.db
+.DS_Store

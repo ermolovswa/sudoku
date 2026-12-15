@@ -1,0 +1,18 @@
+<Window x:Class="Sudoku.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="clr-namespace:Sudoku.ViewModels"
+        xmlns:views="clr-namespace:Sudoku.Views"
+        Title="Судоку" Width="1100" Height="760" MinWidth="960" MinHeight="680"
+        WindowStartupLocation="CenterScreen" Background="#FAFAFA"
+        Closing="Window_Closing">
+    <Window.Resources>
+        <DataTemplate DataType="{x:Type vm:MenuViewModel}"><views:MenuView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:DifficultyViewModel}"><views:DifficultyView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:GameViewModel}"><views:GameView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:StatsViewModel}"><views:StatsView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:LevelsViewModel}"><views:LevelsView/></DataTemplate>
+        <DataTemplate DataType="{x:Type vm:EditorViewModel}"><views:EditorView/></DataTemplate>
+    </Window.Resources>
+    <ContentControl Content="{Binding Current}"/>
+</Window>

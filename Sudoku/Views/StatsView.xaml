@@ -1,0 +1,92 @@
+<UserControl x:Class="Sudoku.Views.StatsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+
+        <DockPanel Grid.Row="0">
+            <Button Content="Назад" Style="{StaticResource AppButton}" Margin="0"
+                    DockPanel.Dock="Right" Command="{Binding BackCommand}"/>
+            <TextBlock Text="Статистика" Style="{StaticResource H1}"/>
+        </DockPanel>
+
+        <!-- Общая сводка -->
+        <UniformGrid Grid.Row="1" Rows="1" Columns="7" Margin="0,14,0,0">
+            <StackPanel Margin="0,0,8,0">
+                <TextBlock Text="Партий" Style="{StaticResource Caption}" Margin="0"/>
+                <TextBlock Text="{Binding TotalGames}" FontSize="24" FontWeight="SemiBold"/>
+            </StackPanel>
+            <StackPanel Margin="0,0,8,0">
+                <TextBlock Text="Побед" Style="{StaticResource Caption}" Margin="0"/>
+                <TextBlock Text="{Binding Wins}" FontSize="24" FontWeight="SemiBold"/>
+            </StackPanel>
+            <StackPanel Margin="0,0,8,0">
+                <TextBlock Text="Процент побед" Style="{StaticResource Caption}" Margin="0"/>
+                <TextBlock Text="{Binding WinRate}" FontSize="24" FontWeight="SemiBold"/>
+            </StackPanel>
+            <StackPanel Margin="0,0,8,0">
+                <TextBlock Text="Общее время" Style="{StaticResource Caption}" Margin="0"/>
+                <TextBlock Text="{Binding TotalTime}" FontSize="24" FontWeight="SemiBold"/>
+            </StackPanel>
+            <StackPanel Margin="0,0,8,0">
+                <TextBlock Text="Всего очков" Style="{StaticResource Caption}" Margin="0"/>
+                <TextBlock Text="{Binding TotalScore}" FontSize="24" FontWeight="SemiBold"/>
+            </StackPanel>
+            <StackPanel Margin="0,0,8,0">
+                <TextBlock Text="Серия побед" Style="{StaticResource Caption}" Margin="0"/>
+                <TextBlock Text="{Binding CurrentStreak}" FontSize="24" FontWeight="SemiBold"/>
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Text="Лучшая серия" Style="{StaticResource Caption}" Margin="0"/>
+                <TextBlock Text="{Binding BestStreak}" FontSize="24" FontWeight="SemiBold"/>
+            </StackPanel>
+        </UniformGrid>
+
+        <!-- Лучшее и среднее время по уровням -->
+        <DataGrid Grid.Row="2" ItemsSource="{Binding Times}" Margin="0,16,0,0"
+                  AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                  CanUserSortColumns="False" HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal" Background="White" RowBackground="White">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Уровень" Binding="{Binding Level}" Width="*"/>
+                <DataGridTextColumn Header="Побед" Binding="{Binding Wins}" Width="*"/>
+                <DataGridTextColumn Header="Лучшее время" Binding="{Binding Best}" Width="*"/>
+                <DataGridTextColumn Header="Среднее время" Binding="{Binding Average}" Width="*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <!-- Фильтры и сортировка истории -->
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,18,0,8">
+            <TextBlock Text="История партий" FontSize="20" FontWeight="SemiBold"
+                       VerticalAlignment="Center" Margin="0,0,24,0"/>
+            <ComboBox ItemsSource="{Binding DifficultyFilters}" SelectedIndex="{Binding DifficultyFilter}"
+                      Width="140" Margin="0,0,8,0"/>
+            <ComboBox ItemsSource="{Binding ResultFilters}" SelectedIndex="{Binding ResultFilter}"
+                      Width="150" Margin="0,0,8,0"/>
+            <ComboBox ItemsSource="{Binding SortOptions}" SelectedIndex="{Binding SortIndex}"
+                      Width="200"/>
+        </StackPanel>
+
+        <DataGrid Grid.Row="4" ItemsSource="{Binding History}"
+                  AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+                  CanUserSortColumns="False" HeadersVisibility="Column"
+                  GridLinesVisibility="Horizontal" Background="White" RowBackground="White">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Дата" Binding="{Binding DateText}" Width="1.4*"/>
+                <DataGridTextColumn Header="Уровень" Binding="{Binding DifficultyTitle}" Width="*"/>
+                <DataGridTextColumn Header="Источник" Binding="{Binding Source}" Width="*"/>
+                <DataGridTextColumn Header="Результат" Binding="{Binding ResultText}" Width="*"/>
+                <DataGridTextColumn Header="Время" Binding="{Binding DurationText}" Width="0.8*"/>
+                <DataGridTextColumn Header="Очки" Binding="{Binding Score}" Width="0.8*"/>
+                <DataGridTextColumn Header="Ошибки" Binding="{Binding Mistakes}" Width="0.8*"/>
+                <DataGridTextColumn Header="Подсказки" Binding="{Binding Hints}" Width="0.9*"/>
+            </DataGrid.Columns>
+        </DataGrid>
+    </Grid>
+</UserControl>

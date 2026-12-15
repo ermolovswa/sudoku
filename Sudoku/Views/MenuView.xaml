@@ -1,0 +1,21 @@
+<UserControl x:Class="Sudoku.Views.MenuView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Grid>
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="380">
+            <TextBlock Text="СУДОКУ" Style="{StaticResource H1}"
+                       HorizontalAlignment="Center" Margin="0,0,0,28"/>
+            <Button Content="Играть" Style="{StaticResource BigButton}"
+                    Command="{Binding PlayCommand}"/>
+            <Button Content="Продолжить партию" Style="{StaticResource BigButton}"
+                    Command="{Binding ContinueCommand}"
+                    Visibility="{Binding HasSavedGame, Converter={StaticResource BoolToVis}}"/>
+            <Button Content="Статистика" Style="{StaticResource BigButton}"
+                    Command="{Binding StatsCommand}"/>
+            <Button Content="Мои уровни" Style="{StaticResource BigButton}"
+                    Command="{Binding LevelsCommand}"/>
+            <Button Content="Выход" Style="{StaticResource BigButton}"
+                    Command="{Binding ExitCommand}"/>
+        </StackPanel>
+    </Grid>
+</UserControl>
